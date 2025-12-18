@@ -16,7 +16,6 @@ class LoginController extends Controller
 
     public function login(Request $request)
     {
-        // echo "hello";die;
         $request->validate([
             'email' => ['required', 'email', 'max:255'],
             'password' => ['required', 'string', 'min:1'],
@@ -27,10 +26,8 @@ class LoginController extends Controller
         ]);
 
         $credentials = $request->only('email', 'password');
-        // echo "<pre>";print_r($credentials);die;
 
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
-            // echo "ello";die;
             $request->session()->regenerate();
             return redirect()->intended(route('dashboard'))->with('success', 'Welcome back!');
         }
